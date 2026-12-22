@@ -1,0 +1,6 @@
+PASS: single-item input
+PASS: duplicate observations
+PASS: empty input rejected with ValueError (expected)
+PASS: zero and negative values in regression metric test
+
+[project_exit_code=0]

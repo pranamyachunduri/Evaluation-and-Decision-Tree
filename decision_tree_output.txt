@@ -1,0 +1,68 @@
+DATASET: sklearn load_wine
+Total rows: 178 | Features: 13 | Classes: [np.str_('class_0'), np.str_('class_1'), np.str_('class_2')]
+Split sizes -> train: 106, development: 36, test: 36
+Split strategy: stratified 60% train / 20% development / 20% test
+Pipeline: DecisionTreeClassifier; no scaling required for tree models.
+
+DEPTH COMPARISON (fit on training set; score on training and development)
+depth=1: train_accuracy=0.6509, development_accuracy=0.6389
+depth=3: train_accuracy=0.9906, development_accuracy=1.0000
+depth=5: train_accuracy=1.0000, development_accuracy=0.9722
+
+SHALLOW VS UNRESTRICTED TREE
+shallow (depth=1): train_accuracy=0.6509, development_accuracy=0.6389
+unrestricted (None): train_accuracy=1.0000, development_accuracy=0.9722
+
+DEVELOPMENT-FOLD GRID SEARCH (Stratified 5-fold CV within training set)
+depth=1, min_samples_leaf=1: mean_macro_f1=0.5031 (+/- 0.0146)
+depth=1, min_samples_leaf=3: mean_macro_f1=0.5031 (+/- 0.0146)
+depth=1, min_samples_leaf=5: mean_macro_f1=0.5031 (+/- 0.0146)
+depth=3, min_samples_leaf=1: mean_macro_f1=0.9415 (+/- 0.0371)
+depth=3, min_samples_leaf=3: mean_macro_f1=0.8801 (+/- 0.0548)
+depth=3, min_samples_leaf=5: mean_macro_f1=0.8627 (+/- 0.0675)
+depth=5, min_samples_leaf=1: mean_macro_f1=0.9709 (+/- 0.0238)
+depth=5, min_samples_leaf=3: mean_macro_f1=0.8801 (+/- 0.0548)
+depth=5, min_samples_leaf=5: mean_macro_f1=0.8627 (+/- 0.0675)
+depth=None, min_samples_leaf=1: mean_macro_f1=0.9709 (+/- 0.0238)
+depth=None, min_samples_leaf=3: mean_macro_f1=0.8801 (+/- 0.0548)
+depth=None, min_samples_leaf=5: mean_macro_f1=0.8627 (+/- 0.0675)
+
+SELECTED CONFIGURATION (highest training-fold mean macro F1)
+{
+  "max_depth": 5,
+  "min_samples_leaf": 1,
+  "mean_cv_macro_f1": 0.9708725261666439,
+  "std_cv_macro_f1": 0.023794232998965607
+}
+Selected model development macro F1: 0.9740
+
+FINAL HELD-OUT TEST RESULTS
+Confusion matrix (rows=actual classes, columns=predicted classes)
+Labels: [np.str_('class_0'), np.str_('class_1'), np.str_('class_2')]
+[[11  1  0]
+ [ 1 14  0]
+ [ 0  0  9]]
+Test accuracy: 0.9444
+Test macro F1: 0.9500
+
+Per-class precision / recall / F1:
+              precision    recall  f1-score   support
+
+     class_0     0.9167    0.9167    0.9167        12
+     class_1     0.9333    0.9333    0.9333        15
+     class_2     1.0000    1.0000    1.0000         9
+
+    accuracy                         0.9444        36
+   macro avg     0.9500    0.9500    0.9500        36
+weighted avg     0.9444    0.9444    0.9444        36
+
+Example class error:
+Test row index within held-out set: 4; actual=class_1; predicted=class_0.
+The two classes have overlapping values across some measured features; a threshold-based tree can therefore send a borderline sample to the neighboring class.
+
+SEPARATE NUMERIC REGRESSION EXAMPLE
+Actual: [3.0, 5.0, 7.0, 9.0, 11.0]
+Predicted: [2.5, 5.5, 6.0, 10.0, 10.0]
+MAE=0.8000, MSE=0.7000, RMSE=0.8367
+
+[project_exit_code=0]

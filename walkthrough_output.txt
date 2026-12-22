@@ -1,0 +1,14 @@
+Walkthrough sample input rows: 9
+Training accuracy: 1.0
+Predictions: ['A', 'B', 'C']
+Tree rules:
+|--- feature_1 <= 2.00
+|   |--- class: A
+|--- feature_1 >  2.00
+|   |--- feature_2 <= 2.05
+|   |   |--- class: C
+|   |--- feature_2 >  2.05
+|   |   |--- class: B
+
+
+[project_exit_code=0]

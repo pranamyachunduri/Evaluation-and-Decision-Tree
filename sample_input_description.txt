@@ -1,0 +1,1 @@
+The walkthrough reproduction uses a small, self-created 9-row, 2-feature teaching dataset. It demonstrates fitting a decision tree, predicting three example rows, and printing readable rules. If your Sheet 3 contains a different exact sample, replace X and y in walkthrough.py with those supplied values.
